@@ -1,7 +1,8 @@
 """
 Create the project folder structure.
 
-Lives in scripts/ and treats the nearest parent folder containing '.git' as the project root.
+Lives in scripts/ and treats the nearest parent folder containing .git
+as the project root.
 """
 
 from pathlib import Path  # pathlib allows cross-platform usage
@@ -20,15 +21,24 @@ SUBFOLDERS: tuple[str, ...] = (
     "models",
     "references",
     "reports/figures",
-    "src/mba_tcc",
+    "src/mba_multilevel_insurance",
     "tests",
     "scripts",
 )  # from Cookiecutter DS
 
+MODULES: tuple[str, ...] = ("src/mba_multilevel_insurance",)
 
-def create_subfolders(root: Path, subfolders: tuple[str, ...] = SUBFOLDERS) -> None:
+
+def create_subfolders(
+    root: Path,
+    subfolders: tuple[str, ...] = SUBFOLDERS,
+    modules: tuple[str, ...] = MODULES,
+) -> None:
     """
-    Create each subfolder (with .gitkeep) under given root; existing ones are kept.
+    Create the project subfolders under root.
+
+    Each subfolder gets a .gitkeep file; those listed in 'modules' get an __init__.py.
+    Existing folders and files are kept.
     """
 
     for folder in subfolders:
@@ -38,6 +48,10 @@ def create_subfolders(root: Path, subfolders: tuple[str, ...] = SUBFOLDERS) -> N
 
         gitkeep_path: Path = folder_path / ".gitkeep"
         gitkeep_path.touch(exist_ok=True)
+
+        if folder in modules:
+            init_path: Path = folder_path / "__init__.py"
+            init_path.touch(exist_ok=True)
 
 
 def main() -> None:
